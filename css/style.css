@@ -1,0 +1,246 @@
+/* ============================================================
+ *  보이스피싱 수사대 - 스타일
+ * ============================================================ */
+:root{
+  --bg0:#0b1220; --bg1:#111c32; --bg2:#1a2a4a;
+  --card:#16233f; --card2:#1d2f52;
+  --txt:#eaf0ff; --muted:#93a4c8;
+  --green:#1fd17a; --green-d:#12a85f;
+  --red:#ff4d5e; --red-d:#d62e40;
+  --gold:#ffd152; --blue:#4d9bff;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --radius:22px;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;overflow:hidden;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg0); color:var(--txt);
+  user-select:none; -webkit-user-select:none;
+  touch-action:manipulation;
+}
+
+#app{
+  position:relative; width:100vw; height:100dvh; max-width:520px; margin:0 auto;
+  overflow:hidden;
+}
+#fx{position:absolute; inset:0; width:100%; height:100%; z-index:0;}
+
+.screen{
+  position:absolute; inset:0; z-index:2;
+  display:flex; flex-direction:column; align-items:center;
+  padding:14px 18px; gap:10px;
+}
+.hidden{display:none !important;}
+
+/* ---------------- HUD ---------------- */
+#game{justify-content:flex-start;}
+#hud{
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  gap:8px;
+}
+.hud-left{display:flex; flex-direction:column; gap:4px;}
+.hud-stage{font-size:13px; color:var(--muted); letter-spacing:1px;}
+.hud-stage b{color:var(--txt); font-size:16px;}
+.hud-grade{
+  font-size:12px; background:rgba(255,209,82,.14); color:var(--gold);
+  padding:3px 10px; border-radius:20px; font-weight:700; align-self:flex-start;
+}
+.hud-lives{display:flex; gap:4px; font-size:20px; flex:1; justify-content:center;}
+.heart{transition:transform .3s, opacity .3s;}
+.heart.lost{opacity:.22; transform:scale(.8);}
+.icon-btn{
+  background:var(--card); border:none; color:var(--txt); font-size:18px;
+  width:40px; height:40px; border-radius:50%; box-shadow:var(--shadow);
+}
+
+.hud-score{
+  margin-top:2px; display:flex; align-items:baseline; gap:8px;
+}
+.score-label{font-size:12px; color:var(--muted);}
+#scoreNum{font-size:30px; font-weight:800; color:var(--gold);
+  text-shadow:0 2px 12px rgba(255,209,82,.3);}
+
+/* ---------------- 콤보 ---------------- */
+.combo-wrap{height:34px; display:flex; align-items:center; justify-content:center;}
+.combo-tag{
+  font-weight:900; letter-spacing:1px;
+  padding:4px 16px; border-radius:30px;
+  background:linear-gradient(90deg,var(--red),#ff8a3d);
+  box-shadow:0 0 22px rgba(255,138,61,.6);
+  animation:comboPop .4s ease;
+}
+@keyframes comboPop{0%{transform:scale(.3) rotate(-8deg);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+
+/* ---------------- 타이머 ---------------- */
+.timer-track{
+  width:100%; height:12px; background:rgba(255,255,255,.08);
+  border-radius:20px; overflow:hidden; margin-top:2px;
+}
+.timer-fill{
+  height:100%; width:100%; border-radius:20px;
+  background:linear-gradient(90deg,var(--green),#7ef0b0);
+  transition:width .08s linear, background .3s;
+}
+.timer-fill.warn{background:linear-gradient(90deg,#ffb020,#ffd152);}
+.timer-fill.danger{background:linear-gradient(90deg,var(--red),#ff8a8a);
+  animation:timerFlash .5s infinite;}
+@keyframes timerFlash{50%{opacity:.55;}}
+.timer-text{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums;}
+
+/* ---------------- 전화 카드 ---------------- */
+.phone-card{
+  width:100%; flex:1; min-height:0;
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:18px; display:flex; flex-direction:column; gap:14px;
+  position:relative; overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+}
+.phone-card.enter{animation:cardIn .45s cubic-bezier(.2,.9,.3,1.3);}
+@keyframes cardIn{0%{transform:translateY(40px) scale(.94);opacity:0;}100%{transform:none;opacity:1;}}
+.phone-card.leave{animation:cardOut .3s ease forwards;}
+@keyframes cardOut{100%{transform:translateY(-30px) scale(.96);opacity:0;}}
+
+.emergency-tag{
+  position:absolute; top:0; left:0; right:0;
+  background:linear-gradient(90deg,var(--red),#ff7a3d);
+  text-align:center; font-weight:800; font-size:13px; padding:6px;
+  letter-spacing:1px; animation:emPulse 1s infinite;
+}
+@keyframes emPulse{50%{filter:brightness(1.3);}}
+
+.phone-top{display:flex; align-items:center; gap:14px; margin-top:4px;}
+.avatar{
+  width:62px; height:62px; border-radius:20px; flex-shrink:0;
+  background:radial-gradient(circle at 30% 30%,#2b3f6b,#16233f);
+  display:flex; align-items:center; justify-content:center; font-size:30px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);
+}
+.avatar.ringing{animation:ring .5s infinite;}
+@keyframes ring{0%,100%{transform:rotate(0);}25%{transform:rotate(-12deg);}75%{transform:rotate(12deg);}}
+.caller{min-width:0;}
+.caller-name{font-size:20px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.call-status{font-size:13px; color:var(--muted); margin-top:3px;}
+
+.waveform{
+  height:40px; display:flex; align-items:center; justify-content:center; gap:4px;
+  opacity:0; transition:opacity .3s;
+}
+.waveform.active{opacity:1;}
+.waveform span{
+  width:4px; height:8px; background:var(--blue); border-radius:4px;
+  animation:wave 0.9s infinite ease-in-out;
+}
+@keyframes wave{0%,100%{height:8px;}50%{height:30px;}}
+
+.subtitle{
+  flex:1; min-height:0; overflow-y:auto;
+  font-size:18px; line-height:1.6; color:#dfe7ff;
+  display:flex; flex-direction:column; gap:10px; justify-content:flex-start;
+}
+.sub-line{
+  background:rgba(255,255,255,.05); padding:10px 14px; border-radius:14px;
+  border-left:3px solid var(--blue);
+  animation:lineIn .35s ease;
+}
+.sub-line.tell{border-left-color:var(--red);}
+@keyframes lineIn{0%{transform:translateX(-14px);opacity:0;}100%{transform:none;opacity:1;}}
+
+/* ---------------- 버튼 ---------------- */
+.answer-area{width:100%; padding-bottom:6px;}
+.answer-btn{
+  width:100%; padding:18px; border:none; border-radius:18px;
+  background:linear-gradient(90deg,var(--green-d),var(--green));
+  color:#fff; font-size:19px; font-weight:800; box-shadow:0 8px 22px rgba(31,209,122,.4);
+  animation:pulse 1.2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.03); box-shadow:0 10px 30px rgba(31,209,122,.6);}}
+
+.choice-area{width:100%; display:flex; gap:12px; padding-bottom:6px;}
+.choice-btn{
+  flex:1; padding:20px 8px; border:none; border-radius:18px;
+  font-size:17px; font-weight:800; color:#fff; box-shadow:var(--shadow);
+  transition:transform .08s;
+}
+.choice-btn:active{transform:scale(.94);}
+.choice-btn.normal{background:linear-gradient(160deg,var(--green-d),var(--green));}
+.choice-btn.scam{background:linear-gradient(160deg,var(--red-d),var(--red));}
+
+/* ---------------- 결과 배너 ---------------- */
+.result-banner{
+  position:absolute; inset:0; z-index:5;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; padding:30px; text-align:center;
+  background:rgba(8,12,22,.78); backdrop-filter:blur(3px);
+  animation:fadeIn .25s ease;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.result-icon{font-size:72px; animation:resPop .5s cubic-bezier(.2,.9,.3,1.5);}
+@keyframes resPop{0%{transform:scale(0) rotate(-30deg);}100%{transform:scale(1);}}
+.result-title{font-size:28px; font-weight:900;}
+.result-title.ok{color:var(--green);} .result-title.no{color:var(--red);}
+.result-why{
+  font-size:15px; line-height:1.55; color:var(--txt);
+  background:var(--card); padding:16px; border-radius:16px; max-width:380px;
+  box-shadow:var(--shadow);
+}
+
+/* ---------------- 타이틀 ---------------- */
+#title{justify-content:center; gap:14px; text-align:center;}
+.title-badge{
+  background:rgba(77,155,255,.15); color:var(--blue);
+  padding:7px 18px; border-radius:30px; font-weight:700; font-size:14px;
+}
+.title-name{
+  font-size:46px; font-weight:900; line-height:1.1; margin:6px 0;
+  background:linear-gradient(120deg,#fff,var(--blue));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.title-sub{font-size:15px; color:var(--muted); line-height:1.6; margin:0;}
+.title-sub b{color:var(--txt);}
+.title-stats{
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:8px 0;
+}
+.tstat{
+  background:var(--card); padding:10px 16px; border-radius:14px; min-width:90px;
+  box-shadow:var(--shadow);
+}
+.tstat .v{font-size:22px; font-weight:800; color:var(--gold);}
+.tstat .l{font-size:11px; color:var(--muted);}
+
+.big-btn{
+  margin-top:8px; padding:18px 40px; border:none; border-radius:18px;
+  background:linear-gradient(90deg,var(--blue),#7ec0ff); color:#06122a;
+  font-size:20px; font-weight:900; box-shadow:0 10px 26px rgba(77,155,255,.45);
+  animation:pulse 1.6s infinite;
+}
+.ghost-btn{
+  background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--muted);
+  padding:12px 24px; border-radius:14px; font-size:14px; font-weight:600;
+}
+.howto{
+  background:var(--card); border-radius:18px; padding:18px 20px; text-align:left;
+  max-width:400px; box-shadow:var(--shadow); margin-top:6px;
+}
+.howto h3{margin:0 0 10px;}
+.howto ul{margin:0; padding-left:18px; line-height:1.7; font-size:14px; color:#dbe4ff;}
+.howto b{color:var(--gold);}
+.howto-foot{font-size:12px; color:var(--muted); margin:12px 0 0;}
+
+/* ---------------- 게임오버 ---------------- */
+#gameover{justify-content:center; gap:12px; text-align:center;}
+.go-grade{font-size:40px; font-weight:900; animation:resPop .6s ease;}
+.go-title{font-size:24px; margin:0; color:var(--muted);}
+.go-score{
+  width:100%; max-width:360px; background:var(--card); border-radius:18px;
+  padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px;
+}
+.go-row{display:flex; justify-content:space-between; font-size:15px; color:var(--muted);}
+.go-row b{font-size:20px; color:var(--txt);}
+.go-best{font-size:14px; color:var(--muted);}
+.go-new{color:var(--gold); font-weight:800; font-size:18px; animation:pulse 1s infinite;}
+
+/* 화면 플래시 */
+#flash{position:absolute; inset:0; z-index:8; pointer-events:none; opacity:0;}

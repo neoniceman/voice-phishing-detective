@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>보이스피싱 수사대</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 배경 + 파티클 효과 캔버스 -->
+  <canvas id="fx"></canvas>
+
+  <!-- ===================== 게임 화면 ===================== -->
+  <div id="game" class="screen hidden">
+    <!-- 상단 HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="hud-stage">STAGE <b id="stageNum">1</b></div>
+        <div class="hud-grade" id="gradeBadge">🥉 Bronze</div>
+      </div>
+      <div class="hud-lives" id="lives"></div>
+      <button id="muteBtn" class="icon-btn" aria-label="소리">🔊</button>
+    </header>
+
+    <div class="hud-score">
+      <span class="score-label">점수</span>
+      <span id="scoreNum">0</span>
+    </div>
+
+    <!-- 콤보 표시 -->
+    <div id="comboWrap" class="combo-wrap"></div>
+
+    <!-- 타이머 -->
+    <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+    <div id="timerText" class="timer-text">15.0</div>
+
+    <!-- 전화 카드 -->
+    <main id="phoneCard" class="phone-card">
+      <div id="emergencyTag" class="emergency-tag hidden">🚨 긴급 신고</div>
+      <div class="phone-top">
+        <div id="avatar" class="avatar">📞</div>
+        <div class="caller">
+          <div id="callerName" class="caller-name">수신 중…</div>
+          <div id="callStatus" class="call-status">전화가 걸려옵니다</div>
+        </div>
+      </div>
+
+      <div id="waveform" class="waveform"></div>
+
+      <div id="subtitle" class="subtitle"></div>
+    </main>
+
+    <!-- 받기 버튼 (벨 울릴 때) -->
+    <div id="answerArea" class="answer-area">
+      <button id="answerBtn" class="answer-btn">📞 전화 받기</button>
+    </div>
+
+    <!-- 판단 버튼 -->
+    <div id="choiceArea" class="choice-area hidden">
+      <button id="btnNormal" class="choice-btn normal">✅ 정상 통화</button>
+      <button id="btnScam" class="choice-btn scam">🚨 보이스피싱</button>
+    </div>
+
+    <!-- 결과 배너 -->
+    <div id="resultBanner" class="result-banner hidden">
+      <div id="resultIcon" class="result-icon"></div>
+      <div id="resultTitle" class="result-title"></div>
+      <div id="resultWhy" class="result-why"></div>
+    </div>
+  </div>
+
+  <!-- ===================== 타이틀 ===================== -->
+  <div id="title" class="screen">
+    <div class="title-badge">🕵️ 금융범죄수사대</div>
+    <h1 class="title-name">보이스피싱<br>수사대</h1>
+    <p class="title-sub">전화를 듣고 <b>정상</b>인지 <b>사기</b>인지 판단하라.<br>당신의 판단이 시민을 구한다.</p>
+
+    <div class="title-stats" id="titleStats"></div>
+
+    <button id="startBtn" class="big-btn">▶ 수사 시작</button>
+    <button id="howBtn" class="ghost-btn">게임 방법</button>
+
+    <div id="howto" class="howto hidden">
+      <h3>📋 수사 매뉴얼</h3>
+      <ul>
+        <li>전화를 받고 통화 내용을 <b>끝까지</b> 들으세요.</li>
+        <li>제한시간 안에 <b>정상</b> 또는 <b>보이스피싱</b>을 선택!</li>
+        <li>처음엔 정상 같다가 뒤에서 <b>계좌·OTP·앱설치·송금</b>을 요구하면 사기!</li>
+        <li>연속 정답 시 <b>콤보</b>가 쌓여 점수가 폭발합니다.</li>
+        <li>3번 틀리면 수사 종료. 등급에 도전하세요!</li>
+      </ul>
+      <p class="howto-foot">실제 보이스피싱 예방법을 자연스럽게 익힐 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 게임오버 ===================== -->
+  <div id="gameover" class="screen hidden">
+    <div class="go-grade" id="goGrade">🥇 Gold</div>
+    <h2 class="go-title">수사 종료</h2>
+    <div class="go-score">
+      <div class="go-row"><span>최종 점수</span><b id="goScore">0</b></div>
+      <div class="go-row"><span>해결한 사건</span><b id="goSolved">0</b></div>
+      <div class="go-row"><span>최고 콤보</span><b id="goCombo">0</b></div>
+      <div class="go-row"><span>도달 스테이지</span><b id="goStage">1</b></div>
+    </div>
+    <div id="goBest" class="go-best"></div>
+    <div id="goNew" class="go-new hidden">🎉 신기록 달성!</div>
+    <button id="retryBtn" class="big-btn">🔄 다시 수사</button>
+    <button id="homeBtn" class="ghost-btn">홈으로</button>
+  </div>
+</div>
+
+<script src="js/scenarios.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
